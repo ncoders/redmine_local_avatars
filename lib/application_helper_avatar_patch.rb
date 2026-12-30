@@ -32,9 +32,11 @@
 				av = user.attachments.find_by_description 'avatar'
 				if av then
 					image_url = local_avatar_path(user)
-					options[:size] = "24" unless options[:size]
-					title = "#{user.name}"
-					return "<img class=\"gravatar\" title=\"#{title}\" width=\"#{options[:size]}\" height=\"#{options[:size]}\" src=\"#{image_url}\" />".html_safe
+					size = options[:size] || "24"
+					# keep the same classes as core (e.g. "gravatar avatar avatar-child")
+					css_class = ['gravatar', 'avatar', options[:class]].compact.join(' ')
+					title = options[:title] || user.name
+					return image_tag(image_url, :class => css_class, :title => title, :width => size, :height => size)
 				end
 			end
 			avatar_without_local(user, options)
